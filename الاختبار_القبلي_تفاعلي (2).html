@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الاختبار القبلي — تصميم خطط التعلم الفردية (T17)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: #F7F1E3;
+    margin: 0;
+    padding: 24px 16px;
+    color: #2C2C2A;
+    line-height: 1.7;
+  }
+  .card {
+    max-width: 640px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 1px solid #E3D9C0;
+    border-radius: 12px;
+    padding: 28px 24px;
+  }
+  .header { text-align: center; margin-bottom: 24px; }
+  .icon-circle {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #7F612B; color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px; font-size: 26px;
+  }
+  h1 { font-size: 19px; font-weight: 700; color: #5E4A22; margin: 0 0 4px; }
+  .subtitle { font-size: 13px; color: #8C6D2F; margin: 0; }
+  .meta { font-size: 12px; color: #777; margin-top: 6px; }
+  .progress-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .progress-bar { flex: 1; height: 6px; background: #F0EAD8; border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: #7F612B; border-radius: 4px; transition: width .25s; }
+  .progress-label { font-size: 12px; color: #777; white-space: nowrap; }
+  .stem { font-size: 16px; font-weight: 600; margin: 0 0 16px; }
+  .opt {
+    display: block; width: 100%; text-align: right; padding: 12px 14px;
+    margin-bottom: 8px; border: 1px solid #E3D9C0; border-radius: 8px;
+    background: #FFFDF8; font-size: 14.5px; cursor: pointer; font-family: inherit;
+    color: #2C2C2A; transition: all .15s;
+  }
+  .opt:hover:not(:disabled) { border-color: #B8A06A; background: #FBF6EA; }
+  .opt:disabled { cursor: default; }
+  .opt.correct { border-color: #639922; background: #EAF3DE; color: #27500A; }
+  .opt.wrong { border-color: #E24B4A; background: #FCEBEB; color: #791F1F; }
+  .feedback { font-size: 14px; margin: 14px 0 0; min-height: 20px; font-weight: 600; }
+  .feedback.ok { color: #3B6D11; }
+  .feedback.bad { color: #A32D2D; }
+  .actions { text-align: left; margin-top: 18px; }
+  button.primary {
+    background: #7F612B; color: #FFFFFF; border: none; border-radius: 8px;
+    padding: 10px 22px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  button.primary:hover { background: #6B5122; }
+  button.secondary {
+    background: #FFFFFF; color: #7F612B; border: 1px solid #7F612B; border-radius: 8px;
+    padding: 10px 22px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; margin-left: 8px;
+  }
+  .result { text-align: center; padding: 12px 0; }
+  .result .score { font-size: 40px; font-weight: 700; color: #5E4A22; margin: 8px 0 4px; }
+  .result .pct { font-size: 15px; color: #666; margin-bottom: 20px; }
+  .start-wrap { text-align: center; }
+  .start-wrap p { font-size: 14px; color: #555; margin-bottom: 22px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="icon-circle">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+    </div>
+    <h1>الاختبار القبلي</h1>
+    <p class="subtitle">تصميم خطط التعلم الفردية وتطبيقها — T17</p>
+    <p class="meta">10 أسئلة — 10 دقائق — تشخيصي، لا يُشترط حد اجتياز</p>
+  </div>
+  <div id="app"></div>
+</div>
+<script>
+const Q = [
+["ما الفرق الأساسي بين التعليم المتمايز وخطة التعلم الفردية؟",
+["لا فرق بينهما، وهما مصطلحان مترادفان تمامًا.",
+"التعليم المتمايز ممارسة يومية عامة مع كل الصف دون توثيق رسمي مستقل لكل طالب، بينما الخطة الفردية وثيقة رسمية موثقة لطالب محدد.",
+"الخطة الفردية تُطبَّق فقط مع الطلبة الموهوبين، والتعليم المتمايز فقط مع ذوي صعوبات التعلم.",
+"التعليم المتمايز يتطلب موافقة ولي الأمر، بينما الخطة الفردية لا تتطلب ذلك."],1],
+["طالب ينهي واجباته الصفية في وقت أقل من نصف الوقت المخصص وبدقة عالية، ويطرح أسئلة تتجاوز مستوى الدرس باستمرار. ما نوع التدخل الأنسب؟",
+["علاجي، لأن سرعة الإنجاز قد تخفي أخطاء غير ملحوظة.",
+"تكييف صفي، بمنحه وقتًا إضافيًا لإكمال المهام بعناية أكبر.",
+"إثرائي، بتقديم مهام تعميقية تتجاوز المنهج الأساسي.",
+"لا حاجة لأي تدخل لأن أداءه ضمن المتوقع."],2],
+["أي الأهداف التالية مكتمل فعليًا وفق معايير SMART؟",
+["سيتحسن الطالب في القراءة خلال الفصل الدراسي.",
+"يقرأ الطالب نصًا من مستواه بمعدل 35 كلمة صحيحة في الدقيقة خلال 6 أسابيع.",
+"سيصبح الطالب أكثر ثقة بنفسه عند القراءة أمام الصف.",
+"سيحاول الطالب تحسين طلاقته القرائية قدر الإمكان."],1],
+["ما الخطأ الأكثر شيوعًا عند تحديد احتياج الحالة؟",
+["الاعتماد على نتيجة اختبار واحد فقط دون تعدد الشواهد.",
+"جمع عدة شواهد من مصادر مختلفة قبل اتخاذ القرار.",
+"مراجعة أداء الطالب في أكثر من مادة دراسية.",
+"التواصل مع ولي الأمر لجمع معلومات إضافية."],0],
+["معلمة لاحظت أن طالبًا يفهم المفاهيم الرياضية جيدًا شفهيًا، لكنه يتعثر في الاختبارات الكتابية المحددة بوقت. أي إجراء يمثل «تكييفًا صفيًا» صحيحًا هنا؟",
+["تكرار شرح المفهوم الرياضي له بأساليب متعددة.",
+"منحه وقتًا إضافيًا أو تقسيم الاختبار لفترتين دون تغيير المحتوى المطلوب.",
+"تخفيض عدد الأسئلة المطلوبة منه مقارنة بزملائه.",
+"إعفاؤه من الاختبارات الكتابية والاكتفاء بالتقييم الشفهي فقط."],1],
+["أي مؤشرات المتابعة التالية الأكثر صلاحية للرصد الموضوعي؟",
+["يقرأ الطالب بشكل جيد ويظهر تحسنًا ملحوظًا.",
+"يقرأ الطالب فقرة من 60 كلمة محققًا 45 كلمة صحيحة في الدقيقة، مع انخفاض الأخطاء من 8 إلى 3 خلال أسبوعين.",
+"يبدي الطالب حماسًا أكبر تجاه القراءة في الحصص القادمة.",
+"يتحسن مستوى الطالب تدريجيًا حسب ملاحظة المعلم العامة."],1],
+["أي الرسائل التالية للأسرة تمثل تواصلًا داعمًا وفعالًا؟",
+["ابنك يواجه صعوبة في إنجاز المهام ويحتاج متابعة مستمرة في المنزل.",
+"لاحظنا تقدم ابنكم في القراءة، ونعمل على تعزيز مهارة الطلاقة؛ يمكنكم دعمه بالقراءة اليومية معه.",
+"نأسف لإبلاغكم أن مستوى ابنكم أقل من المتوقع في هذه المادة.",
+"لا داعي للقلق، الأمر سيُحل من تلقاء نفسه مع الوقت."],1],
+["ما الذي يجعل الاستراتيجية «متسقة» فعليًا مع احتياج الحالة وفق معايير الجودة؟",
+["أن تكون الاستراتيجية شائعة الاستخدام بين المعلمين.",
+"أن ترتبط مباشرة بالفجوة المحددة التي كشفها التشخيص، لا بفئة الاحتياج العامة فقط.",
+"أن تتطلب أقل وقت ممكن من المعلم لتنفيذها.",
+"أن توافق عليها إدارة المدرسة مسبقًا."],1],
+["أي الخطط التالية تستوفي معيار «الواقعية وقابلية التطبيق»؟",
+["خطة تتطلب معلمًا مساعدًا إضافيًا غير متوفر في المدرسة.",
+"خطة قابلة للتطبيق داخل الصف من الغد مباشرة بالموارد المتاحة فعليًا.",
+"خطة تتضمن أهدافًا طموحة جدًا دون تحديد خطوات تنفيذ.",
+"خطة تعتمد بالكامل على تقنية غير متوفرة في المدرسة."],1],
+["ما الدور الصحيح للذكاء الاصطناعي في تصميم خطة التعلم الفردية؟",
+["اتخاذ القرار النهائي بشأن الاستراتيجية الأنسب للطالب بدلًا من المعلم.",
+"مساعدة المعلم في تحليل البيانات واقتراح أفكار أولية، مع بقاء القرار التربوي النهائي للمعلم.",
+"استبدال حاجة المعلم لتحليل بيانات الحالة شخصيًا.",
+"اعتماد الخطة نهائيًا دون مراجعة بشرية لتوفير الوقت."],1]
+];
+let qi = 0, score = 0, answered = false;
+const app = document.getElementById('app');
+const letters = ['أ', 'ب', 'ج', 'د'];
+
+function render() {
+  if (qi === -1) { renderStart(); return; }
+  if (qi >= Q.length) { renderResult(); return; }
+  renderQuestion();
+}
+function renderStart() {
+  app.innerHTML = `
+    <div class="start-wrap">
+      <p>اضغط "ابدأ" عندما تكون جاهزًا. لا يُشترط حد اجتياز — الغرض تشخيصي بحت.</p>
+      <button class="primary" id="startBtn">ابدأ الاختبار</button>
+    </div>`;
+  document.getElementById('startBtn').onclick = () => { qi = 0; render(); };
+}
+function renderQuestion() {
+  answered = false;
+  const [stem, opts, correct] = Q[qi];
+  const pct = Math.round((qi / Q.length) * 100);
+  app.innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <span class="progress-label">${qi + 1} / ${Q.length}</span>
+    </div>
+    <p class="stem">${stem}</p>
+    <div id="opts"></div>
+    <p class="feedback" id="feedback"></p>
+    <div class="actions"><button class="primary" id="nextBtn" style="display:none;">${qi + 1 < Q.length ? 'السؤال التالي' : 'عرض النتيجة'}</button></div>`;
+  const optsDiv = document.getElementById('opts');
+  opts.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = `<b>${letters[i]})</b> ${opt}`;
+    b.onclick = () => selectAnswer(i, correct);
+    optsDiv.appendChild(b);
+  });
+}
+function selectAnswer(i, correct) {
+  if (answered) return;
+  answered = true;
+  const buttons = document.querySelectorAll('#opts .opt');
+  buttons.forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === correct) b.classList.add('correct');
+    else if (idx === i) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('feedback');
+  if (i === correct) { score++; fb.className = 'feedback ok'; fb.textContent = 'إجابة صحيحة.'; }
+  else { fb.className = 'feedback bad'; fb.textContent = 'إجابة غير دقيقة — الإجابة الصحيحة موضحة أعلاه.'; }
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.style.display = 'inline-block';
+  nextBtn.onclick = () => { qi++; render(); };
+}
+function renderResult() {
+  const pct = Math.round((score / Q.length) * 100);
+  app.innerHTML = `
+    <div class="result">
+      <p style="font-size:13px;color:#8C6D2F;margin:0;">نتيجتك في الاختبار القبلي</p>
+      <p class="score">${score} / ${Q.length}</p>
+      <p class="pct">${pct}% — نتيجة تشخيصية، لا يوجد حد اجتياز</p>
+      <button class="secondary" id="retry">إعادة المحاولة</button>
+    </div>`;
+  document.getElementById('retry').onclick = () => { qi = -1; score = 0; render(); };
+}
+qi = -1;
+render();
+</script>
+</body>
+</html>
